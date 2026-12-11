@@ -9,8 +9,14 @@ SENTENCE = (
 )
 
 
+MAX_CHARS = 240
+
+
 def main() -> None:
-    assert 1 <= len(SENTENCE) <= 240, len(SENTENCE)
+    # Gate: exactly one non-empty line within the length limit.
+    assert SENTENCE == SENTENCE.strip()
+    assert "\n" not in SENTENCE
+    assert 1 <= len(SENTENCE) <= MAX_CHARS, len(SENTENCE)
     output = Path("/output/entry.txt")
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(SENTENCE + "\n", encoding="utf-8")
